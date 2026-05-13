@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Pathfinders Nagasaki | 探究学習に伴走する個別指導塾</title>
+    
+    <!-- 
+      ============================================================
+      【編集エリア】ここにある "" の中身を書き換えるだけで更新できます 
+      ============================================================
+    -->
+    <script>
+        const SITE_DATA = {
+            // 基本情報
+            siteName: "CREATIVE PATHFINDERS",
+            subTitle: "NAGASAKI / EDUCATION",
+            
+            // ヒーローセクション（一番上の目立つところ）
+            heroTagline: "対話を通して、問いを拓く。",
+            mainCopy: "探究活動を伴走する<br>個別指導塾",
+            description: "自分だけの問いを見つけ、深め、形にする。大学入試・高校入試のその先まで続く「学びの土台」を共に創ります。",
+            
+            // お知らせ（最新情報など）
+            newsTicker: "【お知らせ】2026年度の総合型選抜対策、体験授業の受付を開始しました。",
+
+            // コンセプトセクション
+            conceptTitle: "「教える」のではなく、<br>「共に探究する」。",
+            conceptText1: "Creative Pathfinders Nagasakiは、一般的な「答えを教える塾」ではありません。生徒一人ひとりの興味関心から出発し、対話を通じて思考を深める伴走型の指導を行います。",
+            conceptText2: "長崎という街をフィールドに、あるいは自身の内面にある好奇心を地図に。私たちは、学びの道を探し出す「Pathfinders」としての姿勢を育みます。",
+
+            // 連絡先・SNS
+            instagramUrl: "https://www.instagram.com/creativepathfindersnagasaki/",
+            contactButtonText: "Instagram DMで相談する",
+            footerCopy: "&copy; 2026 CREATIVE PATHFINDERS NAGASAKI"
+        };
+    </script>
+    <!-- ============================================================ -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&family=Montserrat:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap');
+        
+        body { font-family: 'Noto Sans JP', sans-serif; scroll-behavior: smooth; background-color: #f8f6f2; color: #1e293b; }
+        h1, h2, h3, .font-serif { font-family: 'Shippori Mincho', serif; }
+        .font-english { font-family: 'Montserrat', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1950&q=80');
+            background-size: cover; background-position: center;
+        }
+        .accent-gold { color: #a68b6d; }
+        .bg-navy { background-color: #1a2a3a; }
+        
+        section { padding: 100px 0; }
+        .fade-in { transition: all 1s ease; opacity: 0; transform: translateY(20px); }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#f8f6f2]/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <span id="nav-title" class="font-english text-xl font-bold tracking-tighter leading-none"></span>
+                <span id="nav-sub" class="text-[10px] tracking-[0.3em] mt-1 accent-gold font-bold"></span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-[11px] font-bold tracking-widest uppercase font-english">
+                <a href="#concept" class="hover:text-amber-700 transition">Concept</a>
+                <a href="#curriculum" class="hover:text-amber-700 transition">Curriculum</a>
+                <a href="#contact" class="hover:text-amber-700 transition border-b border-black pb-1">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- News Ticker -->
+    <div class="pt-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 py-2">
+            <p id="news-ticker" class="text-xs text-amber-800 font-bold bg-amber-50 px-4 py-2 rounded-full inline-block"></p>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="relative h-[80vh] flex items-center justify-center hero-bg">
+        <div class="text-center px-6">
+            <p id="hero-tag" class="text-sm tracking-[0.4em] mb-6 accent-gold font-bold"></p>
+            <h1 id="hero-main" class="text-4xl md:text-6xl font-bold mb-8 tracking-wider leading-tight text-slate-900"></h1>
+            <p id="hero-desc" class="text-gray-600 max-w-xl mx-auto leading-relaxed mb-10"></p>
+            <a id="hero-btn-link" href="" class="bg-navy text-white px-10 py-4 text-xs tracking-widest font-bold hover:bg-slate-700 transition duration-300 rounded-sm">
+                相談してみる
+            </a>
+        </div>
+    </header>
+
+    <!-- Concept -->
+    <section id="concept" class="bg-white fade-in">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-sm font-english tracking-[0.3em] accent-gold mb-4 uppercase font-bold">Concept</h2>
+                    <h3 id="concept-title" class="text-3xl font-bold mb-8 leading-snug"></h3>
+                    <p id="concept-text1" class="text-gray-600 leading-loose mb-6"></p>
+                    <p id="concept-text2" class="text-gray-600 leading-loose"></p>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" class="rounded-lg shadow-2xl relative z-10">
+                    <div class="absolute -top-4 -right-4 w-full h-full border-2 border-amber-100 rounded-lg"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum -->
+    <section id="curriculum" class="bg-[#fcfbf9] fade-in">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-english tracking-[0.3em] accent-gold mb-2 uppercase font-bold">Features</h2>
+                <h3 class="text-3xl font-bold text-slate-900">3つの柱</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="bg-white p-8 shadow-sm border-t-2 border-amber-200">
+                    <h4 class="font-bold mb-4">1. 対話セッション</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">一対一の対話を通じて、自分でも気づいていなかった興味や課題を言語化。思考の壁打ち相手として伴走します。</p>
+                </div>
+                <div class="bg-white p-8 shadow-sm border-t-2 border-amber-200">
+                    <h4 class="font-bold mb-4">2. フィールドワーク</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">机上の空論で終わらせない。必要に応じて街へ出かけ、インタビューや観察を行い、生きた情報を収集する術を学びます。</p>
+                </div>
+                <div class="bg-white p-8 shadow-sm border-t-2 border-amber-200">
+                    <h4 class="font-bold mb-4">3. アウトプット支援</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">探究の成果をレポートやポートフォリオにまとめます。自分の言葉で論理的に伝える力を、入試対策と並行して磨きます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="bg-navy text-white text-center fade-in">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-sm font-english tracking-[0.3em] text-gray-400 mb-4 uppercase font-bold">Contact</h2>
+            <h3 class="text-3xl font-bold mb-8">まずは対話からはじめましょう。</h3>
+            <p class="text-gray-400 mb-12 leading-loose">
+                個別指導の内容、費用、体験授業についてのご相談は、<br>
+                Instagramのダイレクトメッセージ（DM）にて承っております。
+            </p>
+            <a id="footer-insta-btn" href="" class="inline-flex items-center space-x-3 bg-white text-navy px-12 py-5 rounded-full font-bold hover:bg-amber-50 transition duration-300 shadow-xl">
+                <i class="fa-brands fa-instagram text-2xl text-pink-600"></i>
+                <span id="contact-btn-text" class="tracking-widest"></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 text-center border-t border-gray-200">
+        <p id="footer-copy" class="text-[10px] font-english tracking-widest text-gray-400"></p>
+    </footer>
+
+    <script>
+        // データの流し込み
+        document.getElementById('nav-title').textContent = SITE_DATA.siteName;
+        document.getElementById('nav-sub').textContent = SITE_DATA.subTitle;
+        document.getElementById('news-ticker').textContent = SITE_DATA.newsTicker;
+        document.getElementById('hero-tag').textContent = SITE_DATA.heroTagline;
+        document.getElementById('hero-main').innerHTML = SITE_DATA.mainCopy;
+        document.getElementById('hero-desc').textContent = SITE_DATA.description;
+        document.getElementById('hero-btn-link').href = SITE_DATA.instagramUrl;
+        document.getElementById('concept-title').innerHTML = SITE_DATA.conceptTitle;
+        document.getElementById('concept-text1').textContent = SITE_DATA.conceptText1;
+        document.getElementById('concept-text2').textContent = SITE_DATA.conceptText2;
+        document.getElementById('footer-insta-btn').href = SITE_DATA.instagramUrl;
+        document.getElementById('contact-btn-text').textContent = SITE_DATA.contactButtonText;
+        document.getElementById('footer-copy').innerHTML = SITE_DATA.footerCopy;
+
+        // スクロールアニメーション
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
